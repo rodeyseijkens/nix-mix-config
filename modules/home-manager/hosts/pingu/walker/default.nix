@@ -14,15 +14,15 @@
   programs.walker.enable = true;
 
   # Create out-of-store symlink to the walker config.toml file
-  xdg.configFile."walker/config.toml".source = lib.mkForce (config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/modules/home/walker/config.toml");
+  xdg.configFile."walker/config.toml".source = lib.mkForce (config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix-config/modules/home-manager/hosts/pingu/walker/config.toml");
 
   # Link the theme directory
-  xdg.configFile."walker/themes/gruvbox".source = lib.mkForce (config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/modules/home/walker/themes/gruvbox");
+  xdg.configFile."walker/themes/gruvbox".source = lib.mkForce (config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix-config/modules/home-manager/hosts/pingu/walker/themes/gruvbox");
 
   # Link elephant configs
-  xdg.configFile."elephant/calc.toml".source = lib.mkForce (config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/modules/home/walker/elephant/calc.toml");
-  xdg.configFile."elephant/desktopapplications.toml".source = lib.mkForce (config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/modules/home/walker/elephant/desktopapplications.toml");
+  xdg.configFile."elephant/calc.toml".source = lib.mkForce (config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix-config/modules/home-manager/hosts/pingu/walker/elephant/calc.toml");
+  xdg.configFile."elephant/desktopapplications.toml".source = lib.mkForce (config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix-config/modules/home-manager/hosts/pingu/walker/elephant/desktopapplications.toml");
 
   # Link elephant menus
-  xdg.configFile."elephant/menus".source = lib.mkForce (config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/modules/home/walker/elephant/menus");
+  xdg.configFile."elephant/menus".source = lib.mkForce (config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix-config/modules/home-manager/hosts/pingu/walker/elephant/menus");
 }

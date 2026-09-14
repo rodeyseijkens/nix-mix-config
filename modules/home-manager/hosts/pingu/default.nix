@@ -1,9 +1,9 @@
 {...}: {
   imports = [
-    ./scripts
+    ./scripts/scripts.nix
     ./walker
     ./waybar
-    ./swaync
+    ./swaync/swaync.nix
     ./swayosd.nix
     ./gtk.nix
     ./gnome.nix
