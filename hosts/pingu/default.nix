@@ -1,7 +1,6 @@
 {vars, ...}: {
   imports = [
     ./hardware-configuration.nix
-    ./networking.nix
     ./filesystems.nix
   ];
 
@@ -13,10 +12,6 @@
   time.timeZone = vars.timeZone;
 
   users.users.${vars.username}.home = "/home/${vars.username}";
-
-  networking = {
-    networkmanager.enable = false;
-  };
 
   powerManagement.cpuFreqGovernor = "performance";
 
