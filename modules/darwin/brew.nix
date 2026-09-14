@@ -3,7 +3,10 @@
     enable = true;
 
     onActivation = {
-      autoUpdate = true;
+      # Homebrew's auto-update breaks `mas list` output parsing inside
+      # `brew bundle`, so every Mac App Store app is reported as missing and
+      # activation fails trying to reinstall them.
+      autoUpdate = false;
       upgrade = true;
       cleanup = "uninstall";
     };
