@@ -138,15 +138,6 @@
         }
     );
 
-    buildHomeManagerConfig = hostname: let
-      rootPath = "/etc/nixos/modules/home-manager";
-      hostPath = "${rootPath}/hosts/${hostname}";
-      sharedPath = "${rootPath}/shared";
-    in {
-      linkHostApp = config: app: config.lib.file.mkOutOfStoreSymlink "${hostPath}/${app}/config";
-      linkSharedApp = config: app: config.lib.file.mkOutOfStoreSymlink "${sharedPath}/${app}/config";
-    };
-
     createNixOS = system: hostname: (
       let
         vars = import (./. + "/hosts/${hostname}/vars.nix");
@@ -158,6 +149,9 @@
             system
             vars
             ;
+          host = hostname;
+          username = vars.username;
+          stateVersion = "24.11";
         };
         modules =
           (builtins.attrValues nixosModules)
@@ -172,12 +166,9 @@
               ];
               home-manager.useGlobalPkgs = false;
               home-manager.useUserPackages = true;
+              home-manager.backupFileExtension = "backup";
               home-manager.users."${vars.username}" = homeManagerModules;
-              home-manager.extraSpecialArgs =
-                specialArgs
-                // {
-                  homeManagerConfig = buildHomeManagerConfig hostname;
-                };
+              home-manager.extraSpecialArgs = specialArgs;
             }
           ];
       in
@@ -195,6 +186,7 @@
             system
             vars
             ;
+          host = hostname;
         };
         modules =
           (builtins.attrValues darwinModules)
@@ -209,12 +201,9 @@
               ];
               home-manager.useGlobalPkgs = false;
               home-manager.useUserPackages = true;
+              home-manager.backupFileExtension = "backup";
               home-manager.users."${vars.username}" = homeManagerModules;
-              home-manager.extraSpecialArgs =
-                specialArgs
-                // {
-                  homeManagerConfig = buildHomeManagerConfig hostname;
-                };
+              home-manager.extraSpecialArgs = specialArgs;
             }
             nix-homebrew.darwinModules.nix-homebrew
             {
