@@ -1,6 +1,7 @@
 {...}: {
   imports = [
     ./bat.nix
+    ./btop.nix
     ./browsers
     ./cursor-editor.nix
     ./fastfetch.nix
@@ -8,6 +9,7 @@
     ./fzf.nix
     ./git.nix
     ./ghostty.nix
+    ./helix.nix
     ./herdr.nix
     ./legcord
     ./llm.nix
@@ -15,11 +17,12 @@
     ./nvim.nix
     ./nh.nix
     ./obs-studio.nix
-    ./p10k/p10k.nix
+    ./overlays.nix
     ./packages.nix
     ./spicetify.nix
     ./ssh.nix
     ./simple-bar.nix
+    ./starship.nix
     ./stylix.nix
     ./tigervnc.nix
     ./ubersicht.nix

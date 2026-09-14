@@ -7,21 +7,25 @@
 }: {
   programs.zsh = {
     enable = true;
-    dotDir = config.home.homeDirectory;
+    dotDir = "${config.xdg.configHome}/zsh";
     # enableCompletion = true;
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
+
+    history = {
+      share = true;
+      ignoreSpace = true;
+      ignoreDups = true;
+      saveNoDups = true;
+      findNoDups = true;
+      expireDuplicatesFirst = true;
+    };
 
     plugins = [
       {
         # Must be before plugins that wrap widgets, such as zsh-autosuggestions or fast-syntax-highlighting
         name = "fzf-tab";
         src = "${pkgs.zsh-fzf-tab}/share/fzf-tab";
-      }
-      {
-        name = "powerlevel10k";
-        src = pkgs.zsh-powerlevel10k;
-        file = "share/zsh-powerlevel10k/powerlevel10k.zsh-theme";
       }
     ];
 
@@ -104,27 +108,30 @@
     '';
 
     initContent = ''
-      # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-      # Initialization code that may require console input (password prompts, [y/n]
-      # confirmations, etc.) must go above this block; everything else may go below.
-      if [[ -r "''${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-''${(%):-%n}.zsh" ]]; then
-        source "''${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-''${(%):-%n}.zsh"
-      fi
+      # Blank line before each prompt except the first one and right after
+      # clearing the screen (starship's add_newline is disabled to avoid a
+      # leading blank line at shell start)
+      autoload -Uz add-zsh-hook
+      _skip_prompt_newline=1
+      _precmd_newline() {
+        if (( _skip_prompt_newline )); then
+          _skip_prompt_newline=0
+        else
+          print ""
+        fi
+      }
+      add-zsh-hook precmd _precmd_newline
+
+      # Suppress the blank line when the screen is cleared. Ctrl+L (the
+      # clear-screen widget) is unaffected since it doesn't run precmd.
+      clear() {
+        command clear "$@"
+        _skip_prompt_newline=1
+      }
 
       DISABLE_AUTO_UPDATE=true
       DISABLE_MAGIC_FUNCTIONS=true
       export "MICRO_TRUECOLOR=1"
-
-      setopt sharehistory
-      setopt hist_ignore_space
-      setopt hist_ignore_all_dups
-      setopt hist_save_no_dups
-      setopt hist_ignore_dups
-      setopt hist_find_no_dups
-      setopt hist_expire_dups_first
-      setopt hist_verify
-
-      source ~/.p10k.zsh
 
       # Use fd (https://github.com/sharkdp/fd) for listing path candidates.
       # - The first argument to the function ($1) is the base path to start traversal
@@ -175,8 +182,45 @@
       # Add Volta to the path
       export VOLTA_HOME="$HOME/.volta"
       export PATH="$VOLTA_HOME/bin:$PATH"
+
+      # Load ni config
+      export NI_DEFAULT_AGENT="pnpm" # default "prompt"
+      export NI_GLOBAL_AGENT="pnpm"
+
+      # Translate npm/npx to the ni command family so the right package
+      # manager (per lockfile) is always used.
+      npm() {
+        local sub="$1"
+        shift
+        case "$sub" in
+          i|install|add)              ni "$@" ;;
+          run|run-script|start|test|stop|restart) nr "$@" ;;
+          ci)                         nci "$@" ;;
+          un|uninstall|rm|remove)     nun "$@" ;;
+          update|upgrade|up)          nup "$@" ;;
+          exec)                       nlx "$@" ;;
+          dd|dedupe)                  nd "$@" ;;
+          *)                          ni "$@" ;;
+        esac
+      }
+      npx() { nlx "$@"; }
     '';
   };
+
+  programs.mise = {
+    enable = true;
+    enableZshIntegration = true;
+  };
+
+  home.sessionVariables = {
+    VOLTA_HOME = "${config.home.homeDirectory}/.volta";
+    MISE_NPM_PACKAGE_MANAGER = "pnpm";
+    # mise forces all_compile=true on NixOS/Alpine by default, which builds
+    # Node/Python/etc. from source on every install. Force prebuilt binaries
+    # so installs stay fast and don't need a C toolchain.
+    MISE_ALL_COMPILE = "0";
+  };
+  home.sessionPath = ["${config.home.homeDirectory}/.volta/bin"];
 
   programs.zoxide = {
     enable = true;
