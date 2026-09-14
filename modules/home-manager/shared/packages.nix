@@ -21,6 +21,7 @@
     xdg-utils # xdg utilities
     xz # xz compression
     yazi # terminal file manager
+    superfile # terminal file manager
     yt-dlp-light # audio/video downloader
     imagemagick # image manipulation
     viu # terminal image viewer
