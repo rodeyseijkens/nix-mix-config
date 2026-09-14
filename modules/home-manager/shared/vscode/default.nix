@@ -9,16 +9,27 @@ with lib; let
   cfg = config.modules.vscode;
   marketplace = inputs.nix-vscode-extensions.extensions.${pkgs.stdenv.hostPlatform.system}.vscode-marketplace;
   marketplace-release = inputs.nix-vscode-extensions.extensions.${pkgs.stdenv.hostPlatform.system}.vscode-marketplace-release;
+  repoPath = "${config.home.homeDirectory}/nix-config";
+  vscodeUserDir =
+    if pkgs.stdenv.isDarwin
+    then "Library/Application Support/Code/User"
+    else ".config/Code/User";
 in {
   options.modules.vscode = {enable = mkEnableOption "vscode";};
   config = mkIf cfg.enable {
     # Writable settings and keybindings using out-of-store symlinks
-    home.file.".config/Code/User/settings.json".source = lib.mkForce (
-      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/modules/home/vscode/settings.json"
-    );
-    home.file.".config/Code/User/keybindings.json".source = lib.mkForce (
-      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos-config/modules/home/vscode/keybindings.json"
-    );
+    home.file."${vscodeUserDir}/settings.json" = {
+      source = lib.mkForce (
+        config.lib.file.mkOutOfStoreSymlink "${repoPath}/modules/home-manager/shared/vscode/settings.json"
+      );
+      force = true;
+    };
+    home.file."${vscodeUserDir}/keybindings.json" = {
+      source = lib.mkForce (
+        config.lib.file.mkOutOfStoreSymlink "${repoPath}/modules/home-manager/shared/vscode/keybindings.json"
+      );
+      force = true;
+    };
 
     stylix.targets.vscode.enable = false;
     programs.vscode = {
