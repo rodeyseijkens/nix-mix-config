@@ -9,6 +9,14 @@ The following machines are being configured:
 
 sudo darwin-rebuild switch --flake .#<host>
 
+## Features
+
+- **Editors**: Helix (default editor), Neovim, micro.
+- **Prompt**: starship, themed from the stylix gruvb0x palette (replaced powerlevel10k). Desktop notifications are disabled on macOS because `notify-rust` does not build on aarch64-darwin (NixOS/nixpkgs#160876).
+- **Shell**: zsh with config under `~/.config/zsh`, history dedup, `ni`-routed `npm`/`npx`, volta + mise toolchains.
+- **File managers**: yazi, superfile (alias `sf`).
+- **VSCode**: settings and keybindings are symlinked from this repo; on macOS they land in `~/Library/Application Support/Code/User`.
+
 Inspiration repos:
 [bfpimentel/nixos](https://github.com/bfpimentel/nixos)
 [rodeyseijkens/nixos-config](https://github.com/rodeyseijkens/nixos-config)
