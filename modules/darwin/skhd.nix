@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  vars,
   ...
 }:
 with lib; let
