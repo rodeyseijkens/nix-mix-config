@@ -31,7 +31,7 @@
       tree = "eza --icons --tree --group-directories-first";
 
       # Nixos
-      cdnix = "cd ~/nixos-config && code ~/nixos-config && clear";
+      cdnix = "cd ~/nix-config && code ~/nix-config && clear";
       ns = "nom-shell --run zsh";
       nix-switch =
         if pkgs.stdenv.isDarwin
