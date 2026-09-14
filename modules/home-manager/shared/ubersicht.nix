@@ -29,7 +29,13 @@ with lib; let
       runHook preInstall
 
       mkdir -p "$out/Applications"
-      cp -R "Übersicht.app" "$out/Applications/Übersicht.app"
+      cp -R "Übersicht.app" "$out/Applications/Übersicht.app"
+
+      # unzip/cp normalise file modes, which invalidates the vendor signature.
+      # LaunchServices (and therefore `open`, mac-app-util trampolines and
+      # login items) refuses to launch the hardened-runtime app with a broken
+      # seal, so re-sign it ad-hoc.
+      /usr/bin/codesign --force --deep --sign - "$out/Applications/Übersicht.app"
 
       runHook postInstall
     '';
