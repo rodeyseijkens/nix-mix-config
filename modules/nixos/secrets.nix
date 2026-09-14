@@ -3,11 +3,12 @@
   pkgs,
   lib,
   inputs,
+  hostname,
   vars,
   ...
 }: let
   username = vars.username;
-  host = vars.hostname;
+  host = hostname;
   sharedSecretsFile = ../../secrets/secrets.yaml;
   hostSecretsFile = ../../secrets/hosts/${host}.yaml;
   hasSharedSecretsFile = builtins.pathExists sharedSecretsFile;
