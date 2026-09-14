@@ -5,6 +5,7 @@
     defaultFonts = {
       monospace = [
         "Maple Mono"
+        "Maple Mono NF CN"
         "JetBrainsMono Nerd Font"
       ];
       sansSerif = ["Public Sans"];
@@ -15,6 +16,7 @@
 
   home.packages = with pkgs; [
     maple-mono.truetype-autohint
+    maple-mono.NF-CN
 
     noto-fonts
     public-sans

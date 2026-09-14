@@ -9,7 +9,7 @@
 
     settings = {
       font-family = [
-        "Maple Mono"
+        "Maple Mono NF CN"
       ];
       font-size = 12;
       font-feature = [
@@ -22,7 +22,6 @@
 
       # Theme
       theme = "gruvbox";
-      background-opacity = 0.66;
 
       cursor-style = "bar";
       cursor-style-blink = false;
@@ -56,7 +55,7 @@
         "shift+home=unbind"
         "ctrl+shift+left=unbind"
         "ctrl+shift+right=unbind"
-        "shift+enter=text:\n"
+        "ctrl+shift+p=unbind"
       ];
     };
 
