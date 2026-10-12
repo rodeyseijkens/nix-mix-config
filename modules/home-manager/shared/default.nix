@@ -19,6 +19,7 @@
     ./obs-studio.nix
     ./overlays.nix
     ./packages.nix
+    ./scripts/scripts.nix
     ./spicetify.nix
     ./ssh.nix
     ./simple-bar.nix
