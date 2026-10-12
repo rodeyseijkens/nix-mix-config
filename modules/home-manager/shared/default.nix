@@ -22,6 +22,7 @@
     ./spicetify.nix
     ./ssh.nix
     ./simple-bar.nix
+    ./sops.nix
     ./starship.nix
     ./stylix.nix
     ./tigervnc.nix
