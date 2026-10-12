@@ -5,16 +5,14 @@
 #   nix shell nixpkgs#ssh-to-age -c sh -c 'cat /etc/ssh/ssh_host_ed25519_key.pub | ssh-to-age'
 
 keys:
-  # Optional recovery/admin key (recommended)
+  # Recovery/admin key (recommended)
   - &admin age1j7nmulw6d2qflj4kscyq522dgjlpdm9dvt8r0zfcludyxx89v30stfqn9y
 
   # Active host recipients
-  - &desktop age1rlkpjlkvw5p58snm3eswgtvyxg3l2s86hfyt8z7800x9vryt6gtsqxvtx4
- 
-  # Add these once you have real keys (do not keep placeholders active in rules):
+  - &malus age10cupmaq8twcyj2hgqqmdn5zgvqvq9p80emnxc0jrfsyaggsmygcqmuajaj
+
+  # Add host keys here once available (do not reference undefined anchors):
   # - &pingu age1...
-  # - &desktop-work age1...
-  # - &desktop-office age1...
 
 creation_rules:
   # Shared secrets: trusted hosts + admin recovery key
@@ -22,27 +20,16 @@ creation_rules:
     key_groups:
       - age:
           - *admin
-          - *desktop
-          - *pingu
+          - *malus
 
   # Per-host secrets: only that host + admin recovery key
-  - path_regex: ^secrets/hosts/desktop\.yaml$
+  - path_regex: ^secrets/hosts/malus\.yaml$
     key_groups:
       - age:
           - *admin
-          - *desktop
+          - *malus
 
   # Add host rules below once each host key is available:
-  # - path_regex: ^secrets/hosts/desktop-work\.yaml$
-  #   key_groups:
-  #     - age:
-  #         - *admin
-  #         - *desktop-work
-  # - path_regex: ^secrets/hosts/desktop-office\.yaml$
-  #   key_groups:
-  #     - age:
-  #         - *admin
-  #         - *desktop-office
   # - path_regex: ^secrets/hosts/pingu\.yaml$
   #   key_groups:
   #     - age:
