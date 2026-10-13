@@ -14,6 +14,8 @@ sudo darwin-rebuild switch --flake .#<host>
 - **Editors**: Helix (default editor), Neovim, micro.
 - **Prompt**: starship, themed from the stylix gruvb0x palette (replaced powerlevel10k). Desktop notifications are disabled on macOS because `notify-rust` does not build on aarch64-darwin (NixOS/nixpkgs#160876).
 - **Shell**: zsh with config under `~/.config/zsh`, history dedup, `ni`-routed `npm`/`npx`, volta + mise toolchains.
+- **Toolchains**: mise manages the global dev tools declared in `~/.config/mise/config.toml` (`mise-install-pkgs` installs them); volta remains available for legacy pins.
+- **Terminal multiplexer**: herdr, themed with the Gruvb0x palette. The [codey](https://github.com/rodeyseijkens/codey) review-first sidebar is installed with the `herdr-install-plugins` helper, and `~/.config/codey/config.toml` is managed from this repo.
 - **File managers**: yazi, superfile (alias `sf`).
 - **VSCode**: settings and keybindings are symlinked from this repo; on macOS they land in `~/Library/Application Support/Code/User`.
 
