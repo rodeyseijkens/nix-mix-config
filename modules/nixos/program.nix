@@ -1,5 +1,4 @@
-{ pkgs, lib, ... }: 
-{
+{...}: {
   programs.dconf.enable = true;
   programs.zsh.enable = true;
   programs.gnupg.agent = {
@@ -8,5 +7,8 @@
     # pinentryFlavor = "";
   };
   programs.nix-ld.enable = true;
-  programs.nix-ld.libraries = with pkgs; [];
+  # Keep the nixpkgs curated default for `programs.nix-ld.libraries`
+  # (libstdc++, openssl, zlib, curl, ...). Prebuilt Rust/Node binaries such as
+  # biome and native npm addons need them; overriding with an empty list strips
+  # them and breaks those tools.
 }
