@@ -210,6 +210,21 @@
   programs.mise = {
     enable = true;
     enableZshIntegration = true;
+    globalConfig = {
+      tools = {
+        bun = "latest";
+        node = "latest";
+        pnpm = "latest";
+        "github:triptechtravel/clickup-cli" = {
+          version = "latest";
+          asset_pattern = ''clickup_{{ os(macos="darwin") }}_{{ arch(x64="amd64") }}.tar.gz'';
+        };
+        "npm:@antfu/ni" = "latest";
+        "npm:@biomejs/biome" = "latest";
+        "npm:@kilocode/cli" = "latest";
+        "npm:@rodey-io/codey" = "0.4.0";
+      };
+    };
   };
 
   home.sessionVariables = {
