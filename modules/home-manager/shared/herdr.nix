@@ -9,10 +9,13 @@ with lib; let
   herdrConfig = ''
     # Gruvb0x — Rodey's gruvbox-material-dark-hard variant of herdr's built-in gruvbox theme.
     # Base palette is gruvbox-dark (Pavel Pertsev), recoloured to match the Rodey Gruvb0x
-    # base16 scheme defined in modules/core/stylix.nix (gruvbox-material-dark-hard with
-    # base0B swapped to #458588). panel_bg is pinned to a solid gruvbox-material bg so the
+    # base16 scheme defined in modules/home-manager/shared/stylix.nix (gruvbox-material-dark-hard
+    # with base0B swapped to #458588). panel_bg is pinned to a solid gruvbox-material bg so the
     # sidebar/tab bar/status bar are fully opaque; the pane area stays translucent via the
     # terminal emulator (ghostty).
+
+    # Skip the first-run onboarding prompt.
+    onboarding = false
 
     [theme]
     name = "gruvbox"
@@ -37,6 +40,8 @@ with lib; let
 
     [keys]
     prefix = "ctrl+i"
+    focus_agent = "prefix+ctrl+1..9"
+    switch_workspace = "prefix+shift+1..9"
 
     [[keys.command]]
     key = "prefix+ctrl+g"
@@ -44,26 +49,48 @@ with lib; let
     command = "lazygit"
     description = "lazygit: open"
 
+    # codey: review-first git TUI sidebar (rodeyseijkens/codey, installed with the
+    # `herdr-install-plugins` helper). Toggle on prefix+shift+r.
     [[keys.command]]
     key = "prefix+shift+r"
     type = "plugin_action"
-    command = "persiyanov.reviewr.toggle"
-    description = "reviewr: toggle sidebar"
+    command = "codey.toggle"
+    description = "codey: toggle sidebar"
 
     [ui]
     pane_gaps = false
+    status_indicators = "symbols"
+    show_agent_labels_on_pane_borders = true
 
     [ui.sound]
-    enabled = false
+    enabled = true
+
+    [experimental]
+    # Reveal the focused pane's cursor for the listed agent panes so CJK input
+    # methods keep tracking the candidate window.
+    cjk_ime_agents = ["kilo"]
 
     [session]
   '';
 
-  herdrReviewrConfig = ''
-    theme = "gruvbox"
-    toggle_placement = "split"
-    toggle_direction = "right"
-    auto_open = true
+  # codey TUI configuration, symlinked to ~/.config/codey/config.toml. The herdr
+  # plugin pane runs the same binary and reads this on every start. The plugin
+  # itself is installed with the `herdr-install-plugins` helper.
+  codeyConfig = ''
+    # Theme ids are bundled Shiki theme names; "auto" follows the terminal.
+    theme = "gruvbox-dark-hard"
+
+    # Diff layout: "split", "stack", or "auto".
+    mode = "auto"
+
+    # Sidebar view: "tree" (default) or "list".
+    view = "tree"
+
+    # Show line numbers in the diff pane.
+    lineNumbers = true
+
+    # Sidebar width in columns (16-80).
+    sidebarWidth = 32
   '';
 in {
   options.modules.herdr = {
@@ -74,6 +101,6 @@ in {
     home.packages = [pkgs.herdr];
 
     xdg.configFile."herdr/config.toml".text = herdrConfig;
-    xdg.configFile."herdr/plugins/config/persiyanov.reviewr/config.toml".text = herdrReviewrConfig;
+    xdg.configFile."codey/config.toml".text = codeyConfig;
   };
 }
