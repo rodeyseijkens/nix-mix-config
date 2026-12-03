@@ -2,7 +2,7 @@
   programs.bat = {
     enable = true;
     config = {
-      pager = "less -NL";
+      pager = "less -RFL";
     };
     extraPackages = with pkgs.bat-extras; [
       batman
