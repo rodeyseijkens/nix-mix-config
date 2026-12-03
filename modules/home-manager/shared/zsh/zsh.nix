@@ -207,33 +207,8 @@
     '';
   };
 
-  programs.mise = {
-    enable = true;
-    enableZshIntegration = true;
-    globalConfig = {
-      tools = {
-        bun = "latest";
-        node = "latest";
-        pnpm = "latest";
-        "github:triptechtravel/clickup-cli" = {
-          version = "latest";
-          asset_pattern = ''clickup_{{ os(macos="darwin") }}_{{ arch(x64="amd64") }}.tar.gz'';
-        };
-        "npm:@antfu/ni" = "latest";
-        "npm:@biomejs/biome" = "latest";
-        "npm:@kilocode/cli" = "latest";
-        "npm:@rodey-io/codey" = "0.4.0";
-      };
-    };
-  };
-
   home.sessionVariables = {
     VOLTA_HOME = "${config.home.homeDirectory}/.volta";
-    MISE_NPM_PACKAGE_MANAGER = "pnpm";
-    # mise forces all_compile=true on NixOS/Alpine by default, which builds
-    # Node/Python/etc. from source on every install. Force prebuilt binaries
-    # so installs stay fast and don't need a C toolchain.
-    MISE_ALL_COMPILE = "0";
   };
   home.sessionPath = ["${config.home.homeDirectory}/.volta/bin"];
 
