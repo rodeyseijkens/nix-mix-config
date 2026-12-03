@@ -14,6 +14,7 @@
     ./legcord
     ./llm.nix
     ./micro.nix
+    ./mise
     ./nvim.nix
     ./nh.nix
     ./obs-studio.nix

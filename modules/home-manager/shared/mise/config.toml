@@ -1,0 +1,15 @@
+# Global mise toolchains, installed with `mise install` (or the
+# `mise-install-pkgs` helper).
+#
+# This file is symlinked into ~/.config/mise/config.toml from the Nix store by
+# home-manager, so it stays writable: `mise use -g` edits this file in the repo.
+
+[tools]
+bun = "latest"
+node = "latest"
+pnpm = "latest"
+"github:triptechtravel/clickup-cli" = { version = "latest", asset_pattern = 'clickup_{{ os(macos="darwin") }}_{{ arch(x64="amd64") }}.tar.gz' }
+"npm:@antfu/ni" = "latest"
+"npm:@biomejs/biome" = "latest"
+"npm:@kilocode/cli" = "latest"
+"npm:@rodey-io/codey" = "0.4.0"

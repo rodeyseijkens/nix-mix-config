@@ -2,10 +2,9 @@
 
 # Install the global tools declared in ~/.config/mise/config.toml.
 #
-# That file is managed declaratively by home-manager (see
-# modules/home-manager/shared/zsh/zsh.nix, programs.mise.globalConfig) and is a
-# read-only store symlink, so tools are declared there rather than added with
-# `mise use -g`. This helper just materialises them.
+# That file lives in this repo at modules/home-manager/shared/mise/config.toml
+# and is symlinked out of the Nix store by home-manager, so it stays writable
+# and `mise use -g` edits the repo. This helper just materialises the tools.
 set -euo pipefail
 
 mise install
