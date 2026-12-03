@@ -223,6 +223,18 @@ with lib; let
           color: #689D6A;
         }
 
+        /* Caffeinate cup: upstream draws it as a faded 26px watermark behind
+           the text; show it inline after the percentage instead. */
+        .battery .battery__caffeinate-icon {
+          position: static;
+          order: 1;
+          flex-shrink: 0;
+          width: 14px !important;
+          height: 14px !important;
+          margin: -2px 0 0 6px;
+          opacity: 1;
+        }
+
         .time,
         .date-display {
           letter-spacing: 0.01em;
