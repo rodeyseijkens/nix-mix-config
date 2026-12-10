@@ -4,7 +4,8 @@
   config,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.drivers.nvidiagpu;
 in {
   options.drivers.nvidiagpu = {

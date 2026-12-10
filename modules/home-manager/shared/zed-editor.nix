@@ -4,7 +4,8 @@
   config,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.modules.zed-editor;
 in {
   options.modules.zed-editor = {enable = mkEnableOption "zed-editor";};

@@ -3,7 +3,8 @@
   lib,
   ...
 }:
-with lib; let
+with lib;
+let
   defaultApps = {
     browser = ["zen-beta.desktop"];
     text = ["org.gnome.TextEditor.desktop"];

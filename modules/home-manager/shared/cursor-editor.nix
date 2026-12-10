@@ -5,7 +5,8 @@
   inputs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.modules.cursor-editor;
 in {
   options.modules.cursor-editor = {enable = mkEnableOption "cursor-editor";};

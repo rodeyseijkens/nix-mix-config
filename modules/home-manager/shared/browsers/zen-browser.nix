@@ -4,7 +4,8 @@
   inputs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.modules.zen-browser;
   searchConfig = import ./profiles/search.nix;
 

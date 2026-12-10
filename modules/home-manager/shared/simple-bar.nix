@@ -4,7 +4,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.modules.simple-bar;
   yabaiBin = "/opt/homebrew/bin/yabai";
   simpleBarSrc = pkgs.fetchFromGitHub {

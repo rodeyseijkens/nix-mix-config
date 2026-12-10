@@ -4,7 +4,8 @@
   config,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.modules.tiled;
 in {
   options.modules.tiled = {enable = mkEnableOption "tiled";};

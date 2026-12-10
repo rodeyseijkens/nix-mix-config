@@ -5,7 +5,8 @@
   config,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.core.star-citizen;
 in {
   options.core.star-citizen = {

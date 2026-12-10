@@ -4,7 +4,8 @@
   vars,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.core.ubersicht;
   trampoline = "${config.users.users.${vars.username}.home}/Applications/Home Manager Trampolines/Übersicht.app";
 in {

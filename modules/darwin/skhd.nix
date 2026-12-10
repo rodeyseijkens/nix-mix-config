@@ -4,7 +4,8 @@
   vars,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.core.skhd;
 in {
   options.core.skhd = {

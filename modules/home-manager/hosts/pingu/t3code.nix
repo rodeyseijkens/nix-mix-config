@@ -5,7 +5,8 @@
   inputs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.modules.t3code;
 in {
   options.modules.t3code = {enable = lib.mkEnableOption "t3code";};
