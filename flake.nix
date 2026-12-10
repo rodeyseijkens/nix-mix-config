@@ -53,7 +53,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     alejandra = {
-      url = "github:kamadorueda/alejandra/4.0.0";
+      url = "github:kamadorueda/alejandra/5.0.0";
     };
     nix-gaming = {
       url = "github:fufexan/nix-gaming";
