@@ -36,6 +36,6 @@
     python312Packages.ipython
 
     # Language servers and formatters
-    inputs.alejandra.defaultPackage.${pkgs.stdenv.hostPlatform.system}
+    inputs.alejandra.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 }
