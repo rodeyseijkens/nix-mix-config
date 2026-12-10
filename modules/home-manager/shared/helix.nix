@@ -1,6 +1,7 @@
 {
   pkgs,
   lib,
+  inputs,
   ...
 }: {
   programs.helix = {
@@ -52,22 +53,26 @@
       };
     };
 
-    extraPackages = with pkgs; [
-      typescript-language-server
-      typescript
-      biome
-      vscode-langservers-extracted
-      nil
-      alejandra
-      ruff
-      basedpyright
-      taplo
-      yaml-language-server
-      marksman
-      bash-language-server
-      shfmt
-      tailwindcss-language-server
-    ];
+    extraPackages =
+      (with pkgs; [
+        typescript-language-server
+        typescript
+        biome
+        vscode-langservers-extracted
+        nil
+        ruff
+        basedpyright
+        taplo
+        yaml-language-server
+        marksman
+        bash-language-server
+        shfmt
+        tailwindcss-language-server
+      ])
+      ++ [
+        # Keep Helix's `alejandra` on the same 5.0.0 build as the formatter below and as packages.nix.
+        inputs.alejandra.packages.${pkgs.stdenv.hostPlatform.system}.default
+      ];
 
     languages.language-server = {
       typescript-language-server = {
@@ -215,7 +220,7 @@
         auto-format = true;
         language-servers = ["nil"];
         formatter = {
-          command = lib.getExe pkgs.alejandra;
+          command = lib.getExe inputs.alejandra.packages.${pkgs.stdenv.hostPlatform.system}.default;
         };
       }
       {
