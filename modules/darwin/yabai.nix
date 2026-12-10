@@ -4,8 +4,9 @@
   pkgs,
   vars,
   ...
- }:
-with lib; let
+}:
+with lib;
+let
   cfg = config.core.yabai;
   simpleBarEnabled = config.core.simple-bar.enable;
   yabaiPackage = pkgs.writeShellScriptBin "yabai" ''

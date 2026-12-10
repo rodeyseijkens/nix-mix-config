@@ -4,7 +4,8 @@
   config,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.modules.tigervnc;
 in {
   options.modules.tigervnc = {enable = mkEnableOption "tigervnc";};

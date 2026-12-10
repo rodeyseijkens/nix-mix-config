@@ -4,7 +4,8 @@
   pkgs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.modules.ubersicht;
   ubersicht = pkgs.stdenvNoCC.mkDerivation {
     pname = "ubersicht";

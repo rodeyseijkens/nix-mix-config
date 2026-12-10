@@ -5,7 +5,8 @@
   inputs,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.modules.google-chrome;
 in {
   options.modules.google-chrome = {enable = mkEnableOption "google-chrome";};

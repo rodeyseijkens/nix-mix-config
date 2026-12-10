@@ -1,5 +1,10 @@
-{lib, config, ...}:
-with lib; let
+{
+  lib,
+  config,
+  ...
+}:
+with lib;
+let
   cfg = config.core.simple-bar;
 in {
   options.core.simple-bar = {

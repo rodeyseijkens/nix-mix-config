@@ -4,7 +4,8 @@
   config,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.modules.legcord;
 in {
   options.modules.legcord = {enable = mkEnableOption "legcord";};
