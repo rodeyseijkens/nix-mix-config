@@ -23,7 +23,7 @@ extract_token() {
 # validate it, fail closed so we never send a bad token.
 token_valid() {
   command -v curl >/dev/null 2>&1 || return 1
-  http_code=$(curl -sS -o /dev/null -w '%{http_code}' \
+  http_code=$(curl -sS --max-time 15 -o /dev/null -w '%{http_code}' \
     -H "Authorization: Bearer $1" https://api.github.com/rate_limit 2>/dev/null || true)
   [ "$http_code" = "200" ]
 }
@@ -49,5 +49,7 @@ if [ -n "$token" ]; then
 fi
 
 # No valid token: fall back to anonymous access rather than failing with 401.
+# Clear any access-tokens from NIX_CONFIG or nix.conf so a revoked token there
+# cannot reintroduce the 401 this script exists to avoid.
 echo "nix-flake-update: no valid GitHub token found; updating anonymously" >&2
-exec nix flake update "$@"
+exec nix flake update --option access-tokens "" "$@"
