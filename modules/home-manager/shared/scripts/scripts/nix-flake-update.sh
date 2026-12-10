@@ -50,6 +50,9 @@ fi
 
 # No valid token: fall back to anonymous access rather than failing with 401.
 # Clear any access-tokens from NIX_CONFIG or nix.conf so a revoked token there
-# cannot reintroduce the 401 this script exists to avoid.
+# cannot reintroduce the 401 this script exists to avoid. This is placed before
+# "$@" on purpose: nix is last-wins, so an explicit access-tokens passed by the
+# caller still takes effect. An empty value yields an empty token list, not a
+# bogus Bearer header.
 echo "nix-flake-update: no valid GitHub token found; updating anonymously" >&2
 exec nix flake update --option access-tokens "" "$@"
