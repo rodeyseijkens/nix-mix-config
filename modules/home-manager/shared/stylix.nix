@@ -97,18 +97,33 @@
         terminal = 0.75;
       };
 
-      icons = lib.mkIf pkgs.stdenv.isLinux {
+      icons = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
         enable = true;
         package = pkgs.papirus-icon-theme;
         light = "Papirus-Dark";
         dark = "Papirus-Dark";
       };
+
       targets.zen-browser = {
         profileNames = ["default"];
       };
       targets.firefox = {
         profileNames = ["default"];
       };
+    };
+
+    # Stylix's x11 and gtk targets switch on `home.pointerCursor.x11.enable`
+    # and `home.pointerCursor.gtk.enable`, but stylix only defines
+    # `home.pointerCursor.name`/`package` on Linux (stylix/hm/cursor.nix is
+    # guarded by `isLinux`). home-manager's `home.pointerCursor` module exists
+    # on every platform, but its body is gated by a Linux-only assertion, so
+    # on Darwin `home.pointerCursor.name` would be forced while undefined,
+    # which fails the build with "The option `home.pointerCursor.name` was
+    # accessed but has no value defined". Disable the module explicitly.
+    # The cursor theme itself is an X11/Wayland concept, so there is nothing
+    # else to configure on Darwin.
+    home.pointerCursor = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+      enable = false;
     };
   };
 }
